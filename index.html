@@ -13,7 +13,7 @@ h1{font-size:19px;line-height:1.3;margin:8px 0 0}.tip{color:var(--sub);font-size
 .t{display:inline-block;position:relative;flex:none;width:var(--w);height:calc(var(--w)*1.33);background:#fbf8ee center/86% no-repeat;border-radius:calc(var(--w)*.13);box-shadow:0 calc(var(--w)*.06) 0 #c9b98d}
 .p{background:var(--card);border-radius:12px;padding:5px 9px 8px;margin-bottom:6px;border:2px solid transparent}.p.me{display:flex;gap:10px;align-items:center;padding:6px 9px 7px}.p.me header{margin:0;flex:none}.p.x{border-color:var(--gold)}
 .p header{display:flex;gap:10px;align-items:baseline;font-size:14px;color:var(--sub);margin-bottom:3px}.p header b{font-size:16px;color:var(--ink)}.p.x header b{color:var(--gold)}.p header em{margin-left:auto;font-style:normal}
-.row{display:flex;flex-wrap:wrap;gap:5px 3px;--w:25px}.row .drawn{filter:brightness(.62)}.row .taken{opacity:.28}
+.row{display:flex;flex-wrap:wrap;gap:5px 3px;--w:25px}.row .drawn{filter:brightness(.62)}.row .taken{filter:none}.row .taken::before{content:"";position:absolute;inset:0;border-radius:inherit;background:#1f463d8c}.row .taken::after{content:attr(data-k);position:absolute;right:-3px;top:-4px;width:15px;border-radius:8px;background:#0f2822;color:#fff;font:600 10px/15px -apple-system,"PingFang SC";text-align:center}
 .meld{display:flex;gap:1px;margin-right:6px;padding:0 3px 3px;border-bottom:2px solid var(--sub)}.lab{font-size:13px;color:var(--sub);width:100%;margin-bottom:-2px}
 .log{display:flex;gap:8px;overflow-x:auto;padding-bottom:4px;margin-bottom:4px;--w:25px;scrollbar-width:none}.log::-webkit-scrollbar{display:none}.log span{display:grid;justify-items:center;gap:2px;font-size:12px;line-height:1.3;color:var(--sub);flex:none}.log .x{color:var(--gold)}.log .drawn .t{filter:brightness(.62)}
 #hand{display:grid;grid-template-columns:repeat(7,1fr);gap:3px 5px;margin-top:6px}#hand.want{grid-template-columns:repeat(6,1fr)}
@@ -66,6 +66,10 @@ h3{font-size:15px;color:var(--sub);font-weight:400;margin:18px 2px 8px}a{color:v
 <main id="quiz"><h1 id="ask"></h1><p class="tip" id="tip"></p><div id="table"></div><div id="ans" hidden></div><button id="next">下一题</button></main>
 <main id="tips" hidden>
 <p class="tip" style="margin-top:14px">百分数是让电脑对打 3 万局数出来的：他已经听牌时，你打这张的放炮机会。没有线索的牌平均是 7.6%。真人和电脑打法不一样，看大小关系就行。</p>
+<h3>桌上的牌怎么看</h3>
+<article><b>亮的：从手里挑出来打的</b><p>他手里换过牌。最后一张亮牌的旁边要小心。</p></article>
+<article><b>灰的：摸到就打的</b><p>他手里没变，要的牌也没变。所以最后一张亮牌之后，别人打过、他没胡的牌都安全。</p></article>
+<article><b>角上带“吃”“碰”的</b><p>他打出后被别人吃走、碰走了。</p></article>
 <h3>这些牌他多半不要</h3>
 <article><b>刚有人打过、他没胡</b><p>前提是他之后一直摸到就打，手里没换过牌。<mark>0%</mark>，最稳。</p></article>
 <article><b>他自己打过的</b><p><mark>0.3%</mark>，很少会回头要。</p></article>
@@ -281,13 +285,15 @@ if(typeof module!=='undefined')module.exports={NAMES,WHO,suitOf,numOf,rng,shante
 const $=s=>document.querySelector(s),KEY='majiang-read';let S={},Q=null,mode='safe',picked=null;
 try{S=JSON.parse(localStorage.getItem(KEY))||{}}catch(e){}
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
-const tile=(t,c='')=>`<span class="t t${t} ${c}" role="img" aria-label="${NAMES[t]}"></span>`,pct=p=>p<.005?'0%':p<.1?(p*100).toFixed(1).replace('.0','')+'%':Math.round(p*100)+'%';
+const tile=(t,c='',k='')=>`<span class="t t${t} ${c}" ${k?`data-k="${k}"`:''} role="img" aria-label="${NAMES[t]}"></span>`,pct=p=>p<.005?'0%':p<.1?(p*100).toFixed(1).replace('.0','')+'%':Math.round(p*100)+'%';
 const list=c=>c.flatMap((n,t)=>Array(n).fill(t));
+// 这张是被吃走还是碰走的
+const how=(i,t)=>Q.g.p.some(p=>p.melds.some(m=>m.from===i&&m.got===t&&m.tiles[0]===m.tiles[2]))?'碰':'吃';
 function player(i){
   const p=Q.g.p[i],x=i===Q.x;
   const melds=p.melds.map(m=>`<span class="meld">${m.tiles.map(t=>tile(t)).join('')}</span>`).join('');
   return `<section class="p ${x?'x':''} ${i?'':'me'}"><header><b>${i?WHO[i]:'我打过'}</b>${x?'<span>已听牌</span>':''}${i?`<span>花 ${p.flowers.length}</span><em>手里 ${list(p.hand).length} 张</em>`:''}</header>`
-    +`<div class="row">${melds}${p.discards.map(d=>tile(d.t,(d.drawn?'drawn ':'')+(d.taken?'taken':''))).join('')||'<span class="lab">还没打过牌</span>'}</div>`+'</section>';
+    +`<div class="row">${melds}${p.discards.map(d=>tile(d.t,(d.drawn?'drawn ':'')+(d.taken?'taken':''),d.taken?how(i,d.t):'')).join('')||'<span class="lab">还没打过牌</span>'}</div>`+'</section>';
 }
 function log(){ // 全桌最近打出的顺序，至少覆盖到他最后一次换牌之后
   const all=Q.g.p.flatMap((p,i)=>p.discards.map(d=>({...d,i}))).sort((a,b)=>a.n-b.n),since=lastChange(Q.g.p[Q.x]);
@@ -296,11 +302,11 @@ function log(){ // 全桌最近打出的顺序，至少覆盖到他最后一次�
 function draw_(){
   const he=WHO[Q.x],done=picked!==null,want=Q.kind==='want',st=S[Q.kind]||[0,0];
   $('#ask').textContent=want?`${he}听牌了，这 6 张里他在等哪张？`:`${he}听牌了，你打哪张最不容易点炮？`;
-  $('#tip').textContent=(st[0]?`做对 ${st[1]}/${st[0]} · `:'')+'暗的牌是摸到就打，淡的是被吃碰走';
+  $('#tip').textContent='亮：手里挑出来打的　灰：摸到就打的　横线：吃碰来的';
   const me=Q.g.p[0],opts=want?Q.opts:list(me.hand);
   $('#table').innerHTML=[3,2,1].map(player).join('')+`<div class="tip" style="margin:6px 2px 3px">最近打出的顺序（右边最新）</div><div class="log">${log()}</div>`
     +(want?player(0)+`<section class="p me"><header><b>我手里</b></header><div class="row">${list(me.hand).map(t=>tile(t)).join('')}</div></section>`:(me.discards.length||me.melds.length?player(0):''))
-    +`<h1 class="sm">${want?'选一张':'你的手牌，点一张打出'}${done?'':'<button id="skip">换一题</button>'}</h1><div id="hand" class="${want?'want':''}">${opts.map(t=>`<button data-t="${t}" ${done?'disabled':''} class="${done&&t===picked?'pick':''}">${tile(t,done&&Q.waits.includes(t)?'wait':'')}<small class="${done?'b'+band(Q.risk[t]):''}">${done?pct(Q.risk[t]):''}</small></button>`).join('')}</div>`;
+    +`<h1 class="sm"><span>${want?'选一张':'你的手牌，点一张打出'}${st[0]?`<small class="tip">　做对 ${st[1]}/${st[0]}</small>`:''}</span>${done?'':'<button id="skip">换一题</button>'}</h1><div id="hand" class="${want?'want':''}">${opts.map(t=>`<button data-t="${t}" ${done?'disabled':''} class="${done&&t===picked?'pick':''}">${tile(t,done&&Q.waits.includes(t)?'wait':'')}<small class="${done?'b'+band(Q.risk[t]):''}">${done?pct(Q.risk[t]):''}</small></button>`).join('')}</div>`;
   const l=$('.log');l.scrollLeft=l.scrollWidth;$('#ans').hidden=!done;$('#next').hidden=!done;if(done)answer();
 }
 function answer(){
