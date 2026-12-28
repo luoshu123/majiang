@@ -262,7 +262,8 @@ function makeQuestion(kind,rand){
         const o=[];for(let t=0;t<30;t++)if(v[t]<4&&!w.includes(t)&&r[t]<r[a]*.6)o.push(t);
         if(o.length<5)return false;
         for(let i=o.length-1;i>0;i--){const j=Math.floor(rand()*(i+1));[o[i],o[j]]=[o[j],o[i]]}
-        opts=[a,...o.slice(0,5)].sort((a,b)=>a-b);
+        const hard=o.filter(t=>r[t]>=.04).slice(0,2);if(hard.length<2)return false; // 至少两张也有点可疑，免得一眼就排除
+        opts=[a,...hard,...o.filter(t=>!hard.includes(t)).slice(0,3)].sort((a,b)=>a-b);
       }
       q={kind,x,got,opts,waits:w,risk:r,v,g:{n:g.n,p:JSON.parse(JSON.stringify(g.p))}};return true;
     });
