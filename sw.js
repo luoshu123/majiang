@@ -5,7 +5,7 @@ self.addEventListener('activate',e=>e.waitUntil(self.clients.claim()));
 self.addEventListener('fetch',e=>{
   if(e.request.method!=='GET'||!e.request.url.startsWith(self.registration.scope))return;
   const key=e.request.mode==='navigate'?'./':e.request;
-  const net=fetch(e.request.mode==='navigate'?new Request('./',{cache:'no-cache'}):e.request).then(async r=>{if(r.ok)await(await caches.open(V)).put(key,r.clone());return r});
+  const net=fetch(e.request.mode==='navigate'?new Request('./?t='+Date.now(),{cache:'no-store'}):e.request).then(async r=>{if(r.ok)await(await caches.open(V)).put(key,r.clone());return r});
   e.waitUntil(net.catch(()=>{}));
   e.respondWith(caches.open(V).then(c=>c.match(key)).then(hit=>hit||net));
 });
