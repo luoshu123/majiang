@@ -10,20 +10,38 @@ button{font:inherit;color:inherit;border:0;background:none;padding:0;cursor:poin
 nav{display:grid;grid-template-columns:repeat(3,1fr);gap:4px;background:#0f2822;border-radius:12px;padding:4px;margin:6px 0}
 nav button{padding:7px 0;border-radius:9px;color:var(--sub);text-align:center}nav [aria-selected=true]{background:var(--card);color:var(--ink);font-weight:600}
 h1{font-size:19px;line-height:1.3;margin:8px 0 0}.tip{color:var(--sub);font-size:13px;margin:0 0 6px}h1.sm{font-size:16px;display:flex;justify-content:space-between;align-items:center;margin:6px 0 0}h1.sm button{font-size:14px;font-weight:400;color:var(--sub);padding:4px 10px;border:1px solid var(--line);border-radius:9px}
-.t{display:inline-block;position:relative;flex:none;width:var(--w);height:calc(var(--w)*1.33);background:#fbf8ee center/86% no-repeat;border-radius:calc(var(--w)*.13);box-shadow:0 calc(var(--w)*.06) 0 #c9b98d}
-.p{background:var(--card);border-radius:12px;padding:5px 9px 8px;margin-bottom:6px;border:2px solid transparent}.p.me{display:flex;gap:10px;align-items:center;padding:6px 9px 7px}.p.me header{margin:0;flex:none}.p.x{border-color:var(--gold)}
-.p header{display:flex;gap:10px;align-items:baseline;font-size:14px;color:var(--sub);margin-bottom:3px}.p header b{font-size:16px;color:var(--ink)}.p.x header b{color:var(--gold)}.p header em{margin-left:auto;font-style:normal}
-.row{display:flex;flex-wrap:wrap;gap:5px 3px;--w:25px}.row .drawn{filter:brightness(.62)}.row .taken{filter:none}.row .taken::before{content:"";position:absolute;inset:0;border-radius:inherit;background:#1f463d8c}.row .taken::after{content:attr(data-k);position:absolute;right:-3px;top:-4px;width:15px;border-radius:8px;background:#0f2822;color:#fff;font:600 10px/15px -apple-system,"PingFang SC";text-align:center}
-.meld{display:flex;gap:1px;margin-right:6px;padding:0 3px 3px;border-bottom:2px solid var(--sub)}.lab{font-size:13px;color:var(--sub);width:100%;margin-bottom:-2px}
-.log{display:flex;gap:8px;overflow-x:auto;padding-bottom:4px;margin-bottom:4px;--w:25px;scrollbar-width:none}.log::-webkit-scrollbar{display:none}.log span{display:grid;justify-items:center;gap:2px;font-size:12px;line-height:1.3;color:var(--sub);flex:none}.log .x{color:var(--gold)}.log .drawn .t{filter:brightness(.62)}
-#hand{display:grid;grid-template-columns:repeat(7,1fr);gap:3px 5px;margin-top:6px}#hand.want{grid-template-columns:repeat(6,1fr)}
-#hand button{display:grid;justify-items:center;gap:5px;font-size:13px;font-variant-numeric:tabular-nums}#hand .t{--w:min(12.2vw,62px)}#hand.want .t{--w:min(14vw,70px)}
-#hand small{min-height:8px;border-radius:6px;padding:0 5px;line-height:20px;font-size:13px}#hand .pick .t{outline:3px solid var(--gold);outline-offset:2px}
+.t{display:inline-block;position:relative;flex:none;width:var(--w);height:calc(var(--w)*1.33);background:linear-gradient(#fffdf5,#f1ebd8);border-radius:calc(var(--w)*.13);box-shadow:0 calc(var(--w)*.07) 0 #d9cba3,0 calc(var(--w)*.15) 0 #2c8a63,0 calc(var(--w)*.2) calc(var(--w)*.16) #0007}
+.t i{position:absolute;left:50%;top:50%;width:var(--w);height:calc(var(--w)*1.33);transform:translate(-50%,-50%);background-position:center;background-size:86%;background-repeat:no-repeat}
+.r1 .t,.r3 .t{width:calc(var(--w)*1.33);height:var(--w)}.r1 .t i{transform:translate(-50%,-50%) rotate(-90deg)}.r3 .t i{transform:translate(-50%,-50%) rotate(90deg)}
+.drawn{filter:brightness(.68)}.taken{background:#f3ecd87a;box-shadow:none}.taken i{opacity:.8}.taken::after{content:attr(data-k);position:absolute;right:-1px;top:-1px;width:14px;height:14px;border-radius:7px;background:#0b1f1a;color:#fff;font:600 10px/14px -apple-system,"PingFang SC";text-align:center}
+.row{display:flex;flex-wrap:wrap;gap:6px 2px;--w:25px}
+/* 牌桌：我在下，下家在右，对家在上，上家在左；--u 是屏宽的百分之一 */
+.desk{--u:calc(min(100vw,520px)/100);--w:calc(var(--u)*6.6);margin:calc(var(--u)*-4) -12px 0;perspective:calc(var(--u)*260);overflow:hidden;padding-bottom:6px}
+.felt{display:grid;grid-template-columns:calc(var(--u)*8) 1fr calc(var(--w)*6) 1fr calc(var(--u)*8);grid-template-rows:auto auto auto auto;gap:calc(var(--u)*.9);padding:calc(var(--u)*1.2);transform:rotateX(13deg);transform-origin:50% 100%;border-radius:18px;border:calc(var(--u)*1.1) solid #6b4425;border-color:#7d5230 #5d3a1f #4a2d17;background:radial-gradient(circle at 50% 50%,#2f8a6c,#1c6350 55%,#12463a);box-shadow:inset 0 2px 14px #0009,0 5px 0 #2f1b0c,0 12px 18px #0009}
+.river{display:grid;--c:calc(var(--w)*1.33);border-radius:8px}.river.x{box-shadow:0 0 0 2px var(--gold),0 0 16px 2px #f0c86966;background:#f0c86922}
+.river.r0,.river.r2{grid-column:3;grid-template-columns:repeat(6,var(--w));grid-auto-rows:var(--c);min-height:calc(var(--c)*2)}.river.r2{grid-row:2;align-content:end}.river.r0{grid-row:4}
+.river.r1,.river.r3{grid-row:3;grid-template-columns:repeat(2,var(--c));grid-auto-rows:var(--w)}.river.r1{grid-column:4;justify-content:start}.river.r3{grid-column:2;justify-content:end}
+.new::before{content:"";position:absolute;z-index:3;width:11px;height:14px;background:var(--gold);clip-path:polygon(0 50%,100% 0,100% 100%);animation:hop .8s ease-in-out infinite alternate}.r0 .new::before{left:calc(100% + 4px);top:calc(50% - 7px)}.r1 .new::before{bottom:calc(100% + 2px);left:calc(50% - 5px);rotate:-90deg}.r2 .new::before{right:calc(100% + 4px);top:calc(50% - 7px);rotate:180deg}.r3 .new::before{top:calc(100% + 5px);left:calc(50% - 5px);rotate:90deg}
+@keyframes hop{to{transform:translateX(4px)}}@media(prefers-reduced-motion:reduce){.new::before{animation:none}}
+.side{--w:calc(var(--u)*5.4);display:flex;gap:calc(var(--u)*1.2);align-items:center;min-width:0}.side.r1,.side.r3{flex-direction:column;grid-row:2/5}.side.r1{grid-column:5}.side.r3{grid-column:1}.side.open.r1,.side.open.r3{--w:calc(var(--u)*4.9)}.side.r2{grid-row:1;grid-column:1/6;justify-content:center;min-height:calc(var(--w)*1.55)}
+.side.r0{grid-row:4;grid-column:4;--w:calc(var(--u)*5);flex-direction:column;align-items:flex-end;justify-content:flex-end}
+.side>span{display:flex}.r1>span,.r3>span{flex-direction:column}
+.who{flex-direction:column;align-items:center;font-size:13px;line-height:1.25;color:#d5e8df;white-space:nowrap}.who b{font-size:15px;color:#fff}.r2 .who{flex-direction:row;gap:6px;align-items:baseline}.x .who b{background:var(--gold);color:#3a2503;border-radius:6px;padding:0 4px}
+.back{--b:calc(var(--u)*3.5);width:var(--b);height:calc(var(--b)*1.5);border-radius:3px;background:linear-gradient(#f6efd9 24%,#36a076 24%,#1f7553);box-shadow:inset -1px 0 0 #0004,0 2px 3px #0006}
+.r1 .back,.r3 .back{width:calc(var(--b)*1.3);height:calc(var(--b)*.86);border-radius:2px;box-shadow:inset 0 -1px 0 #0005,0 2px 3px #0006}.r1 .back{background:linear-gradient(90deg,#f6efd9 30%,#36a076 30%,#1f7553)}.r3 .back{background:linear-gradient(270deg,#f6efd9 30%,#36a076 30%,#1f7553)}
+.hub{grid-row:3;grid-column:3;place-self:center;position:relative;width:calc(var(--u)*27);height:calc(var(--u)*27);border-radius:14px;background:linear-gradient(145deg,#33413e,#141d1b);box-shadow:0 5px 0 #0a100f,0 8px 14px #000a,inset 0 1px 0 #ffffff40;display:grid;place-items:center;text-align:center;font-size:12px;line-height:1.3;color:var(--sub)}.hub b{display:block;font-size:22px;line-height:1.1;color:var(--ink);font-variant-numeric:tabular-nums}
+.hub u{position:absolute;text-decoration:none;font-size:13px;line-height:20px;padding:0 5px;border-radius:6px;color:#8fa9a0}.hub u.x{background:var(--gold);color:#3a2503;font-weight:700}.hub .r0{bottom:4px;left:50%;transform:translateX(-50%)}.hub .r2{top:4px;left:50%;transform:translateX(-50%)}.hub .r1{right:3px;top:50%;transform:translateY(-50%)}.hub .r3{left:3px;top:50%;transform:translateY(-50%)}
+.log{display:flex;gap:7px;overflow-x:auto;padding:0 0 4px;--w:27px;scrollbar-width:none}.log::-webkit-scrollbar{display:none}.log>span{display:grid;justify-items:center;gap:5px;font-size:12px;line-height:1.2;color:var(--sub);flex:none}.log .x{color:var(--gold)}.log .drawn{filter:none}.log .drawn .t{filter:brightness(.68)}
+/* 手牌一排，刚摸的那张隔开放在最右 */
+#hand{--w:min(46px,calc((min(100vw,520px) - 18px - var(--n)*2px - 8px)/var(--n)));display:flex;justify-content:center;gap:2px;margin:16px -6px 0}#hand.want{--w:min(12.4vw,58px);gap:10px;margin-top:8px}
+#hand button{display:grid;justify-items:center;gap:9px;transition:transform .12s;font-variant-numeric:tabular-nums}#hand button.got{margin-left:8px}#hand .up{transform:translateY(-12px)}#hand .up .t,#hand .pick .t{outline:3px solid var(--gold);outline-offset:1px}
+#hand small{min-width:100%;min-height:18px;border-radius:5px;line-height:18px;font-size:11px;letter-spacing:-.3px;text-align:center}#hand.want small{font-size:13px}
+.mine{--w:calc((min(100vw,520px) - 60px)/14);display:flex;gap:1px;justify-content:center;margin:8px 0 0}
 .b0{background:var(--g);color:#06210f}.b1{background:var(--y);color:#2b1c00}.b2{background:var(--r);color:#fff}
 .wait::after{content:"等";position:absolute;right:-5px;top:-7px;background:var(--gold);color:#3a2503;font:700 12px/18px -apple-system,"PingFang SC";width:18px;border-radius:9px;text-align:center}
 #ans{background:var(--card);border-radius:14px;padding:13px 14px;margin:14px 0 80px;scroll-margin-top:calc(var(--top) + 8px)}#ans h2{font-size:18px;margin:0 0 4px}#ans h2.ok{color:#8fdca9}#ans h2.no{color:#ff9a86}#ans p{margin:4px 0}
-.why{display:grid;grid-template-columns:auto 1fr;gap:10px 11px;align-items:start;margin:12px 0 4px;--w:30px}.why div{font-size:15px}.why b{display:block}
-#map{display:grid;grid-template-columns:repeat(9,1fr);gap:9px 4px;margin-top:10px}#map i{display:grid;justify-items:center;gap:4px;font-style:normal;--w:min(7.8vw,40px)}#map small{width:100%;border-radius:5px;font-size:11px;line-height:16px;text-align:center;font-variant-numeric:tabular-nums}#map .gone{opacity:.3}
+.lab{font-size:13px;color:var(--sub)}.why{display:grid;grid-template-columns:auto 1fr;gap:10px 11px;align-items:start;margin:12px 0 4px;--w:30px}.why>div{font-size:15px}.why b{display:block}
+#map{display:grid;grid-template-columns:repeat(9,1fr);gap:9px 4px;margin-top:10px}#map>i{display:grid;justify-items:center;gap:8px;font-style:normal;--w:min(7.8vw,40px)}#map small{width:100%;border-radius:5px;font-size:11px;line-height:16px;text-align:center;font-variant-numeric:tabular-nums}#map .gone{opacity:.3}
 .key{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:13px;color:var(--sub);margin-top:10px}.key u{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:5px;vertical-align:-1px}
 #next{position:fixed;z-index:5;left:50%;transform:translateX(-50%);bottom:calc(env(safe-area-inset-bottom) + 14px);width:min(calc(100% - 24px),496px);background:var(--gold);color:#3a2503;font-weight:700;font-size:18px;border-radius:14px;padding:14px;text-align:center;box-shadow:0 6px 20px #0008}
 article{background:var(--card);border-radius:14px;padding:12px 14px;margin-bottom:9px}article b{display:block;font-size:17px}article p{margin:3px 0 0;color:var(--sub);font-size:15px}article mark{background:none;color:var(--gold);font-weight:600}
@@ -67,6 +85,7 @@ h3{font-size:15px;color:var(--sub);font-weight:400;margin:18px 2px 8px}a{color:v
 <main id="tips" hidden>
 <p class="tip" style="margin-top:14px">百分数是让电脑对打 3 万局数出来的：他已经听牌时，你打这张的放炮机会。没有线索的牌平均是 7.6%。真人和电脑打法不一样，看大小关系就行。</p>
 <h3>桌上的牌怎么看</h3>
+<article><b>座位和真牌桌一样</b><p>你在下面，下家在右，对家在上，上家在左。每家打出的牌摆在自己面前，从靠中间那排摆起，箭头指着刚打的那张。金框是已经听牌、要你去猜的那家。</p></article>
 <article><b>亮的：从手里挑出来打的</b><p>他手里换过牌。最后一张亮牌的旁边要小心。</p></article>
 <article><b>灰的：摸到就打的</b><p>他手里没变，要的牌也没变。所以最后一张亮牌之后，别人打过、他没胡的牌都安全。</p></article>
 <article><b>角上带“吃”“碰”的</b><p>他打出后被别人吃走、碰走了。</p></article>
@@ -282,18 +301,30 @@ function grade(q,t){
 }
 if(typeof module!=='undefined')module.exports={NAMES,WHO,suitOf,numOf,rng,shanten,waits,deal,draw,seen,pickDiscard,play,clues,feat,risk,band,lastChange,explain,makeQuestion,grade};
 
-const $=s=>document.querySelector(s),KEY='majiang-read';let S={},Q=null,mode='safe',picked=null;
+const $=s=>document.querySelector(s),KEY='majiang-read';let S={},Q=null,mode='safe',picked=null,up=null; // up：抬起来的是第几张
 try{S=JSON.parse(localStorage.getItem(KEY))||{}}catch(e){}
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
-const tile=(t,c='',k='')=>`<span class="t t${t} ${c}" ${k?`data-k="${k}"`:''} role="img" aria-label="${NAMES[t]}"></span>`,pct=p=>p<.005?'0%':p<.1?(p*100).toFixed(1).replace('.0','')+'%':Math.round(p*100)+'%';
+const tile=(t,c='',k='')=>`<span class="t ${c}" ${k?`data-k="${k}"`:''} role="img" aria-label="${NAMES[t]}"><i class="t${t}"></i></span>`,pct=p=>p<.005?'0%':p<.1?(p*100).toFixed(1).replace('.0','')+'%':Math.round(p*100)+'%';
 const list=c=>c.flatMap((n,t)=>Array(n).fill(t));
 // 这张是被吃走还是碰走的
 const how=(i,t)=>Q.g.p.some(p=>p.melds.some(m=>m.from===i&&m.got===t&&m.tiles[0]===m.tiles[2]))?'碰':'吃';
-function player(i){
-  const p=Q.g.p[i],x=i===Q.x;
-  const melds=p.melds.map(m=>`<span class="meld">${m.tiles.map(t=>tile(t)).join('')}</span>`).join('');
-  return `<section class="p ${x?'x':''} ${i?'':'me'}"><header><b>${i?WHO[i]:'我打过'}</b>${x?'<span>已听牌</span>':''}${i?`<span>花 ${p.flowers.length}</span><em>手里 ${list(p.hand).length} 张</em>`:''}</header>`
-    +`<div class="row">${melds}${p.discards.map(d=>tile(d.t,(d.drawn?'drawn ':'')+(d.taken?'taken':''),d.taken?how(i,d.t):'')).join('')||'<span class="lab">还没打过牌</span>'}</div>`+'</section>';
+// 牌河：每家从靠近中间的一行摆起，方向和真牌桌一样（下家从下往上，对家从右往左，上家从上往下）
+function river(i,last){
+  const D=Q.g.p[i].discards,per=Math.max(6,Math.ceil(D.length/2)),rows=Math.ceil(D.length/6);
+  const at=k=>{const a=Math.floor(k/6),b=k%6,c=Math.floor(k/per),d=k%per;return[[a+1,b+1],[per-d,c+1],[rows-a,6-b],[d+1,2-c]][i]};
+  return `<div class="river r${i} ${i===Q.x?'x':''}" ${i%2?`style="grid-template-rows:repeat(${per},var(--w))"`:''} aria-label="${WHO[i]}打过">${D.map((d,k)=>{const[r,c]=at(k);
+    return `<div style="grid-area:${r}/${c};position:relative;z-index:${r}" class="${d.n===last?'new':''}">${tile(d.t,(d.drawn?'drawn ':'')+(d.taken?'taken':''),d.taken?how(i,d.t):'')}</div>`}).join('')}</div>`;
+}
+// 每家面前：名字、吃碰亮出的、扣着的手牌（答完后他的牌摊开）
+function side(i){
+  const p=Q.g.p[i],h=list(p.hand),melds=p.melds.map(m=>`<span>${m.tiles.map(t=>tile(t)).join('')}</span>`).join('');
+  if(!i)return `<div class="side r0">${melds}</div>`;
+  const who=`<span class="who"><b>${WHO[i]}</b>花 ${p.flowers.length}</span>`,hand=`<span>${i===Q.x&&picked!==null?h.map(t=>tile(t)).join(''):h.map(()=>'<span class="back"></span>').join('')}</span>`;
+  return `<div class="side r${i} ${i===Q.x?'x':''} ${i===Q.x&&picked!==null?'open':''}">${who}${i===3?hand+melds:melds+hand}</div>`;
+}
+function desk(){
+  const P=Q.g.p,left=136-P.reduce((a,p)=>a+list(p.hand).length+p.flowers.length+p.melds.length*3+p.discards.filter(d=>!d.taken).length,0);
+  return `<div class="desk"><div class="felt">${[1,2,3].map(side).join('')}${[0,1,2,3].map(i=>river(i,Q.g.n-1)).join('')}${side(0)}<div class="hub">${WHO.map((w,i)=>`<u class="r${i} ${i===Q.x?'x':''}">${w}</u>`).join('')}<span>还剩<b>${left}</b>张</span></div></div></div>`;
 }
 function log(){ // 全桌最近打出的顺序，至少覆盖到他最后一次换牌之后
   const all=Q.g.p.flatMap((p,i)=>p.discards.map(d=>({...d,i}))).sort((a,b)=>a.n-b.n),since=lastChange(Q.g.p[Q.x]);
@@ -302,11 +333,13 @@ function log(){ // 全桌最近打出的顺序，至少覆盖到他最后一次�
 function draw_(){
   const he=WHO[Q.x],done=picked!==null,want=Q.kind==='want',st=S[Q.kind]||[0,0];
   $('#ask').textContent=want?`${he}听牌了，这 6 张里他在等哪张？`:`${he}听牌了，你打哪张最不容易点炮？`;
-  $('#tip').textContent='亮：手里挑出来打的　灰：摸到就打的　横线：吃碰来的';
-  const me=Q.g.p[0],opts=want?Q.opts:list(me.hand);
-  $('#table').innerHTML=[3,2,1].map(player).join('')+`<div class="tip" style="margin:6px 2px 3px">最近打出的顺序（右边最新）</div><div class="log">${log()}</div>`
-    +(want?player(0)+`<section class="p me"><header><b>我手里</b></header><div class="row">${list(me.hand).map(t=>tile(t)).join('')}</div></section>`:(me.discards.length||me.melds.length?player(0):''))
-    +`<h1 class="sm"><span>${want?'选一张':'你的手牌，点一张打出'}${st[0]?`<small class="tip">　做对 ${st[1]}/${st[0]}</small>`:''}</span>${done?'':'<button id="skip">换一题</button>'}</h1><div id="hand" class="${want?'want':''}">${opts.map(t=>`<button data-t="${t}" ${done?'disabled':''} class="${done&&t===picked?'pick':''}">${tile(t,done&&Q.waits.includes(t)?'wait':'')}<small class="${done?'b'+band(Q.risk[t]):''}">${done?pct(Q.risk[t]):''}</small></button>`).join('')}</div>`;
+  $('#tip').textContent='亮：手里挑出来打的　灰：摸到就打的　箭头：刚打的';
+  const me=Q.g.p[0],opts=want?Q.opts:list(me.hand),got=!want&&Q.got>=0;
+  if(got){opts.splice(opts.indexOf(Q.got),1);opts.push(Q.got)} // 刚摸的放最右边
+  const bar=`<h1 class="sm"><span>${want?'选一张':done?'你的手牌':up===null?'点一张手牌':'再点一下打出'}${st[0]?`<small class="tip">　做对 ${st[1]}/${st[0]}</small>`:''}</span>${done?'':'<button id="skip">换一题</button>'}</h1>`;
+  const hand=`<div id="hand" class="${want?'want':''}" style="--n:${Math.max(opts.length,9)}">${opts.map((t,k)=>`<button data-t="${t}" data-k="${k}" ${done?'disabled':''} class="${got&&k===opts.length-1?'got ':''}${done?k===up||want&&t===picked?'pick':'':k===up?'up':''}">${tile(t,done&&Q.waits.includes(t)?'wait':'')}<small class="${done?'b'+band(Q.risk[t]):''}">${done?pct(Q.risk[t]):''}</small></button>`).join('')}</div>`;
+  $('#table').innerHTML=desk()+(want?`<div class="mine" aria-label="我手里">${list(me.hand).map(t=>tile(t)).join('')}</div>`+bar+hand:hand+bar)
+    +`<div class="tip" style="margin:8px 0 4px">最近打出的顺序（右边最新）</div><div class="log">${log()}</div>`;
   const l=$('.log');l.scrollLeft=l.scrollWidth;$('#ans').hidden=!done;$('#next').hidden=!done;if(done)answer();
 }
 function answer(){
@@ -318,13 +351,15 @@ function answer(){
     +`<p style="margin-top:16px"><b>光看桌面，${he}要什么、不要什么</b></p><div id="map">${Q.risk.map((p,t)=>{const gone=Q.v[t]>=4&&!w.includes(t);return `<i class="${gone?'gone':''}">${tile(t,w.includes(t)?'wait':'')}<small class="${gone?'':'b'+band(p)}">${gone?'见光':pct(p)}</small></i>`}).join('')}</div>`
     +`<div class="key"><span><u class="b2"></u>可能要</span><span><u class="b1"></u>说不准</span><span><u class="b0"></u>多半不要</span><span>百分数是放炮机会</span></div>`;
 }
-function next(){picked=null;Q=makeQuestion(mode,Math.random);draw_();scrollTo(0,0)}
+function next(){picked=up=null;Q=makeQuestion(mode,Math.random);draw_();scrollTo(0,0)}
 function go(m){
   mode=m;document.querySelectorAll('nav button').forEach(b=>b.setAttribute('aria-selected',b.dataset.m===m));
   $('#quiz').hidden=m==='tips';$('#tips').hidden=m!=='tips';if(m!=='tips'){S.mode=m;save();next()}else scrollTo(0,0);
 }
 document.querySelector('nav').onclick=e=>{const b=e.target.closest('button');if(b)go(b.dataset.m)};
-$('#table').onclick=e=>{if(e.target.id==='skip')return next();const b=e.target.closest('#hand button');if(!b||picked!==null)return;picked=+b.dataset.t;
+$('#table').onclick=e=>{if(e.target.id==='skip')return next();const b=e.target.closest('#hand button');if(!b||picked!==null)return;
+  if(mode==='safe'&&up!==+b.dataset.k){up=+b.dataset.k;const y=$('.log').scrollLeft;draw_();$('.log').scrollLeft=y;return} // 和打牌软件一样：点一下抬起，再点一下打出
+  picked=+b.dataset.t;
   const s=S[mode]||(S[mode]=[0,0]);s[0]++;if(grade(Q,picked).ok)s[1]++;save();draw_();$('#ans').scrollIntoView({behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth',block:'start'})};
 $('#next').onclick=next;go(S.mode==='want'?'want':'safe');
 if('serviceWorker'in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});
