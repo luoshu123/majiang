@@ -34,16 +34,21 @@ h1{font-size:19px;line-height:1.3;margin:8px 0 0}.tip{color:var(--sub);font-size
 .log{display:flex;gap:7px;overflow-x:auto;padding:0 0 4px;--w:27px;scrollbar-width:none}.log::-webkit-scrollbar{display:none}.log>span{display:grid;justify-items:center;gap:5px;font-size:12px;line-height:1.2;color:var(--sub);flex:none}.log .x{color:var(--gold)}.log .drawn{filter:none}.log .drawn .t{filter:brightness(.68)}
 /* 手牌一排，刚摸的那张隔开放在最右 */
 #hand{--w:min(46px,calc((min(100vw,520px) - 18px - var(--n)*2px - 8px)/var(--n)));display:flex;justify-content:center;gap:2px;margin:16px -6px 0}#hand.want{--w:min(12.4vw,58px);gap:10px;margin-top:8px}
-#hand button{display:grid;justify-items:center;gap:9px;transition:transform .12s;font-variant-numeric:tabular-nums}#hand button.got{margin-left:8px}#hand .up{transform:translateY(-12px)}#hand .up .t,#hand .pick .t{outline:3px solid var(--gold);outline-offset:1px}
-#hand small{min-width:100%;min-height:18px;border-radius:5px;line-height:18px;font-size:11px;letter-spacing:-.3px;text-align:center}#hand.want small{font-size:13px}
+#hand button{display:grid;justify-items:center;gap:9px;transition:transform .12s;font-variant-numeric:tabular-nums}#hand button.got{margin-left:8px}#hand .up{transform:translateY(-12px)}#hand .up .t,#hand .pick .t,#map .pick .t{outline:3px solid var(--gold);outline-offset:1px}
+#hand small{min-width:100%;min-height:18px;border-radius:5px;line-height:18px;font-size:11px;letter-spacing:-.3px;text-align:center}#hand.want small{font-size:13px}#hand.want.done{--w:min(10.4vw,48px);gap:16px;margin-top:16px}
 .mine{--w:calc((min(100vw,520px) - 60px)/14);display:flex;gap:1px;justify-content:center;margin:8px 0 0}
 .b0{background:var(--g);color:#06210f}.b1{background:var(--y);color:#2b1c00}.b2{background:var(--r);color:#fff}
 .wait::after{content:"等";position:absolute;right:-5px;top:-7px;background:var(--gold);color:#3a2503;font:700 12px/18px -apple-system,"PingFang SC";width:18px;border-radius:9px;text-align:center}
-#ans{background:var(--card);border-radius:14px;padding:13px 14px;margin:14px 0 80px;scroll-margin-top:calc(var(--top) + 8px)}#ans h2{font-size:18px;margin:0 0 4px}#ans h2.ok{color:#8fdca9}#ans h2.no{color:#ff9a86}#ans p{margin:4px 0}
-.lab{font-size:13px;color:var(--sub)}.why{display:grid;grid-template-columns:auto 1fr;gap:10px 11px;align-items:start;margin:12px 0 4px;--w:30px}.why>div{font-size:15px}.why b{display:block}
-#map{display:grid;grid-template-columns:repeat(9,1fr);gap:9px 4px;margin-top:10px}#map>i{display:grid;justify-items:center;gap:8px;font-style:normal;--w:min(7.8vw,40px)}#map small{width:100%;border-radius:5px;font-size:11px;line-height:16px;text-align:center;font-variant-numeric:tabular-nums}#map .gone{opacity:.3}
+#ask.ok,#ask.no{display:flex;justify-content:space-between;align-items:baseline;gap:8px}#ask small{font-size:14px;font-weight:400;color:var(--ink)}#ask.ok{color:#8fdca9}#ask.no{color:#ff9a86}
+#ask{scroll-margin-top:var(--top)}#ans{margin:8px 0 90px}#card{background:var(--card);border-radius:14px;padding:3px 12px 10px}#card p{margin:6px 0 0;font-size:15px;line-height:1.4}#card .sub{color:var(--sub);font-size:13px}
+#steps{display:grid;grid-template-columns:repeat(4,1fr);margin:0 -4px 2px}#steps button{font-size:14px;line-height:30px;color:var(--sub);border-bottom:2px solid var(--line)}#steps [aria-selected=true]{color:var(--gold);font-weight:600;border-color:var(--gold)}
+.set{display:flex;flex-wrap:wrap;gap:7px 3px;--w:24px;margin-top:6px}.suit{display:grid;grid-template-columns:auto 1fr auto;gap:0 10px;align-items:center;margin-top:7px;font-size:14px}.suit b{font-size:15px}.suit .set{margin:0;gap:9px}.suit .set>i{display:flex;align-items:center;gap:4px;font-style:normal}.set small{border-radius:5px;padding:0 4px;font-size:11px;line-height:17px}
+/* 讲到哪句，桌上对应的牌亮着，其余压暗 */
+.lit .t{filter:brightness(.42)}.lit .t.on{filter:none}.lit .t.on::before{content:"";position:absolute;z-index:2;inset:0;border-radius:inherit;box-shadow:inset 0 0 0 2.5px #57e08d}.lit .t.gold::before{box-shadow:inset 0 0 0 2.5px var(--gold)}.lit .t.on.drawn{filter:brightness(.8)}
+.lab{font-size:13px;color:var(--sub)}.why{display:grid;grid-template-columns:auto 1fr;gap:11px;align-items:start;margin:7px 0 0;--w:28px;width:100%;text-align:left}.why>div{font-size:15px}.why b{display:block}.why ul{margin:0;padding-left:1.1em}.why li{font-size:14.5px;line-height:1.36}
+#map{display:grid;grid-template-columns:repeat(9,1fr);gap:9px 4px;margin-top:10px}#map>button{display:grid;justify-items:center;gap:8px;font-style:normal;--w:min(7.8vw,40px)}#map small{width:100%;border-radius:5px;font-size:11px;line-height:16px;text-align:center;font-variant-numeric:tabular-nums}#map .gone{opacity:.3}
 .key{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:13px;color:var(--sub);margin-top:10px}.key u{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:5px;vertical-align:-1px}
-#next{position:fixed;z-index:5;left:50%;transform:translateX(-50%);bottom:calc(env(safe-area-inset-bottom) + 14px);width:min(calc(100% - 24px),496px);background:var(--gold);color:#3a2503;font-weight:700;font-size:18px;border-radius:14px;padding:14px;text-align:center;box-shadow:0 6px 20px #0008}
+#bar{position:fixed;z-index:5;left:50%;transform:translateX(-50%);bottom:max(12px,calc(env(safe-area-inset-bottom) - 6px));width:min(calc(100% - 24px),496px);display:flex;gap:8px}#bar button{border-radius:14px;padding:11px 0;font-size:17px;text-align:center;box-shadow:0 6px 20px #0008}#go{flex:2;background:var(--gold);color:#3a2503;font-weight:700}#next{flex:1;background:#2b5a50;color:var(--ink)}
 article{background:var(--card);border-radius:14px;padding:12px 14px;margin-bottom:9px}article b{display:block;font-size:17px}article p{margin:3px 0 0;color:var(--sub);font-size:15px}article mark{background:none;color:var(--gold);font-weight:600}
 h3{font-size:15px;color:var(--sub);font-weight:400;margin:18px 2px 8px}a{color:var(--gold)}.foot{font-size:13px;color:var(--sub)}[hidden]{display:none!important}
 /* 从主屏幕打开时，iPhone 会把状态栏下面约 30 像素虚化，整页让开 */
@@ -81,9 +86,14 @@ h3{font-size:15px;color:var(--sub);font-weight:400;margin:18px 2px 8px}a{color:v
 </style></head><body>
 <script>if(navigator.standalone)document.documentElement.className='home'</script>
 <nav role="tablist"><button role="tab" data-m="safe">打哪张稳</button><button role="tab" data-m="want">他要哪张</button><button role="tab" data-m="tips">口诀</button></nav>
-<main id="quiz"><h1 id="ask"></h1><p class="tip" id="tip"></p><div id="table"></div><div id="ans" hidden></div><button id="next">下一题</button></main>
+<main id="quiz"><h1 id="ask"></h1><p class="tip" id="tip"></p><div id="table"></div><div id="ans" hidden></div><div id="bar" hidden><button id="next">下一题</button><button id="go"></button></div></main>
 <main id="tips" hidden>
 <p class="tip" style="margin-top:14px">百分数是让电脑对打 3 万局数出来的：他已经听牌时，你打这张的放炮机会。没有线索的牌平均是 7.6%。真人和电脑打法不一样，看大小关系就行。</p>
+<h3>读牌按这个顺序来</h3>
+<article><b>1 先找他最后换的那张牌</b><p>从那以后别人打过、他没胡的，都能放心打。他自己打过的也一样。</p></article>
+<article><b>2 再看哪门花色可疑</b><p>他打得最少的那门先怀疑。拿两万多道题核对过，这样挑花色，<mark>10 次大约对 6 次</mark>。</p></article>
+<article><b>3 最后在那门里一张张排</b><p>想想他手里要有哪两张才等这张，再看桌上有没有反证。真要的牌，<mark>一半在最可疑的前 3 张里，七成在前 5 张里</mark>。</p></article>
+<article><b>读不出来很正常</b><p>剩下三成光看桌面很难猜中。每题答完，“他的牌”那一步会告诉你，这题是能读出来，还是纯粹运气。</p></article>
 <h3>桌上的牌怎么看</h3>
 <article><b>座位和真牌桌一样</b><p>你在下面，下家在右，对家在上，上家在左。每家打出的牌摆在自己面前，从靠中间那排摆起，箭头指着刚打的那张。金框是已经听牌、要你去猜的那家。</p></article>
 <article><b>亮的：从手里挑出来打的</b><p>他手里换过牌。最后一张亮牌的旁边要小心。</p></article>
@@ -242,28 +252,63 @@ const lastChange=p=>p.discards.reduce((a,d)=>d.drawn?a:d.n,-1);
 const band=p=>p>=.1?2:p>=.04?1:0; // 2 危险 1 要小心 0 比较稳
 const WHO=['我','下家','对家','上家'];
 
-// ---- 讲解：为什么稳、为什么危险，用大白话 ----
+const list_=a=>a.length<2?a.join(''):a.slice(0,-1).join('，')+' 或 '+a.at(-1);
+// ---- 讲解：用大白话说清为什么，并指出证据是桌上哪几张 ----
+// 返回 {p, out 几句话, ns 证据是全桌第几张打出的牌, ts 证据是哪几种已经见光的牌}
 function explain(g,x,t,v){
-  const{p,f}=risk(g,x,t,v),b=band(p),he=WHO[x],out=[],s=f.s,nm=n=>n+['万','筒','条'][s],left=n=>4-v[s*9+n-1];
-  if(f.passed)return['刚有人打过，'+he+'没胡，手里的牌也没换过，说明他不等这张'];
-  if(f.own)out.push(he+'自己打过这张，很少会回头要');
-  if(s===3){out.push(f.left<=1?'字牌只能凑对，外面最多剩 '+f.left+' 张，他几乎用不上':'字牌连不成顺子，用得上它的机会小');return out}
-  if(b<2){
-    if(f.wall){const gone=[f.n-2,f.n-1,f.n+1,f.n+2].filter(n=>n>0&&n<10&&!left(n));if(gone.length)out.push(gone.map(nm).join('、')+'已经见光，他凑不出两头等它的搭子')}
-    const sj=[f.sujiLo&&f.n-3,f.sujiHi&&f.n+3].filter(Boolean);
-    if(f.suji)out.push(he+'打过 '+sj.map(nm).join('、')+'，不太会留两头的搭子等它');
-    if(f.earlyBy&&!f.suji)out.push(he+'一开始就打了 '+nm(f.earlyBy)+'，靠边这一侧多半没搭子');
-    if(!out.length&&(f.n===1||f.n===9))out.push('边上的牌，能用到它的搭子少');
-    if(!out.length)out.push(f.near[0]+f.near[1]?he+'打过它旁边的牌，留搭子等它的可能小一些':'没有特别的线索，机会中等');
-    if(b===1&&f.nearLast)out.push('但'+he+'最后从手里打出的就在它旁边，别大意');
-  }else{
-    if(f.nearLast)out.push(he+'最后从手里打出的牌就在它旁边，可能刚拆完搭子');
-    if(f.turns>=6&&f.cntSuit<=1)out.push(he+(f.cntSuit?'这门只打过 1 张':'这门一张都没打')+'，可能一直在留');
-    if(f.lo&&f.hi)out.push('中间的牌，左右两边的搭子都能等它');
-    else if(f.lo||f.hi)out.push('它旁边的牌外面还多，很容易凑成搭子等它');
-    if(!out.length)out.push('没有任何线索说明他不要这张');
+  const{p,f}=risk(g,x,t,v),b=band(p),he=WHO[x],D=g.p[x].discards,s=f.s,n=f.n,out=[],ns=[],ts=[],since=lastChange(g.p[x]);
+  const nm=k=>k+['万','筒','条'][s],left=k=>4-v[s*9+k-1],his=k=>D.filter(d=>d.t===s*9+k-1),R={p,out,ns,ts};
+  if(f.passed){
+    const w=g.p.flatMap((q,i)=>i===x?[]:q.discards.filter(d=>d.t===t&&d.n>since).map(d=>(ns.push(d.n),i)));if(since>=0)ns.push(since);
+    out.push([...new Set(w)].map(i=>WHO[i]).join('、')+'打过，'+he+'没胡；之后他没换过牌，不会等它');return R;
   }
-  return out;
+  if(f.own){D.forEach(d=>d.t===t&&ns.push(d.n));out.push(he+'自己打过这张，很少会回头要');return R}
+  if(s===3){out.push(f.left<=1?'字牌只能凑对，外面最多剩 '+f.left+' 张，他几乎用不上':'字牌连不成顺子，只有凑对才等它，外面还剩 '+f.left+' 张');return R}
+  // 能等它的搭子：左边两张、右边两张、一边一张。z 是同一个搭子另一头等的牌
+  const live=[],dead=[],gone=new Set();
+  for(const[i,j,z]of[[n-2,n-1,n-3],[n+1,n+2,n+3],[n-1,n+1,0]]){
+    if(i<1||j>9)continue;
+    if(!left(i)||!left(j)){[i,j].forEach(k=>left(k)||gone.add(k));continue}
+    (z>0&&z<10&&his(z).length?dead:live).push([i,j,z]);
+  }
+  const pair=([i,j])=>i+'、'+nm(j),cnt=([i,j])=>left(i)+left(j);
+  const early=()=>{const d=D.slice(0,4).find(d=>d.t===s*9+f.earlyBy-1);ns.push(d.n);return he+'一上来就打了 '+nm(f.earlyBy)+'，靠边这一侧多半没搭子'};
+  const last=()=>{const d=D.find(d=>d.n===since);ns.push(d.n);return he+'最后换牌打出的 '+NAMES[d.t]+' 就在旁边，像是刚拆完搭子'};
+  if(b<2){
+    if(gone.size){const k=[...gone].sort();k.forEach(k=>ts.push(s*9+k-1));out.push(k.map(nm).join('、')+' 四张都见光了'+(k.some(k=>g.p[0].hand[s*9+k-1])?'（算上你手里的）':'')+'，靠它的搭子凑不出来')}
+    for(const r of dead){his(r[2]).forEach(d=>ns.push(d.n));out.push(he+'打过 '+nm(r[2])+'。手里要是留着 '+pair(r)+'，当初多半不会打它')}
+    if(f.earlyBy)out.push(early());
+    if(!out.length){const k=[n-1,n+1,n-2,n+2].filter(k=>k>0&&k<10&&his(k).length);if(k.length){his(k[0]).forEach(d=>ns.push(d.n));out.push(he+'打过旁边的 '+nm(k[0])+'，这一带留搭子的可能小一些')}}
+    if(live.length)out.push((out.length?'还能等它的只剩 ':'能等它的是 ')+list_(live.map(r=>pair(r)+(cnt(r)<4?'（外面只有 '+cnt(r)+' 张）':''))));
+    else out.push('只剩凑对或单吊能等它');
+    if(b===1&&f.nearLast)out.push('但'+last());
+  }else{
+    const all=live.length?live:dead,ks=[...new Set(all.flatMap(r=>[r[0],r[1]]))];
+    if(all.length)out.push('怕他拿着 '+list_(all.map(pair)));
+    if(f.nearLast)out.push(last());
+    if(f.turns>=6&&f.cntSuit<=1)out.push(he+'打了 '+f.turns+' 张牌，'+['万','筒','条'][s]+(f.cntSuit?'只打过 1 张':'一张没打')+'，像是在留');
+    if(!dead.length&&!f.nearLast&&!(f.near[0]+f.near[1]))out.push('旁边的牌他一张没打过，没有理由放心');
+    if(out.length<2&&ks.length)out.push('这几张外面还有 '+ks.reduce((a,k)=>a+left(k),0)+' 张，很容易凑成');
+  }
+  return R;
+}
+// 他手里到底是哪几张在等 t
+function shapeOf(c,open,t){
+  c=c.slice();const n=numOf(t),done=(xs,f)=>{for(const x of xs)c[x]--;const ok=xs.every(x=>c[x]>=0)&&f();for(const x of xs)c[x]++;return ok},group=()=>shanten(c,open+1)<0;
+  const lone=()=>{const h=[27,28,29].find(h=>h!==t&&!c[h]);if(h===undefined)return false;c[h]=2;const ok=shanten(c,open)<0;c[h]=0;return ok};
+  if(n)for(const[i,j,k]of[[-2,-1,n===3?'边张':'两头'],[1,2,n===7?'边张':'两头'],[-1,1,'夹张']])if(n+i>0&&n+j<10&&done([t+i,t+j],group))return{kind:k,tiles:[t+i,t+j]};
+  if(done([t,t],group))return{kind:'对碰',tiles:[t,t]};
+  return{kind:'单吊',tiles:done([t],lone)?[t]:[]};
+}
+// 整个读牌过程：换牌之后哪些能放心 → 哪门花色可疑 → 揭底，看这题到底能不能读出来
+function reading(q){
+  const{g,x,v,risk:r}=q,p=g.p[x],since=lastChange(p),after=g.p.flatMap((a,i)=>i===x?[]:a.discards.filter(d=>d.n>since)).sort((a,b)=>a.n-b.n);
+  const uniq=a=>[...new Set(a)],pass=uniq(after.map(d=>d.t)),own=uniq(p.discards.map(d=>d.t)).filter(t=>!pass.includes(t));
+  const order=r.map((_,t)=>t).filter(t=>v[t]<4).sort((a,b)=>r[b]-r[a]);
+  const suits=[0,1,2].map(s=>{const o=order.filter(t=>suitOf(t)===s);return{s,cnt:p.discards.filter(d=>suitOf(d.t)===s).length,sum:o.reduce((a,t)=>a+r[t],0),top:o.slice(0,3)}}).sort((a,b)=>b.sum-a.sum);
+  const main=order.find(t=>q.waits.includes(t)),shapes=[];
+  for(const w of q.waits){const h=shapeOf(p.hand,p.melds.length,w),o=shapes.find(o=>o.kind===h.kind&&(o.kind==='对碰'||o.kind==='两头'&&o.tiles.join()===h.tiles.join()));if(o){o.wait.push(w);if(o.kind==='对碰')o.tiles.push(...h.tiles)}else shapes.push({...h,wait:[w]})}
+  return{since,last:p.discards.find(d=>d.n===since),after:after.map(d=>d.n),pass,own,suits,clear:suits[0].sum>suits[1].sum*1.3,main,rank:main===undefined?0:order.indexOf(main)+1,shapes};
 }
 
 // ---- 出题 ----
@@ -299,12 +344,12 @@ function grade(q,t){
   const min=Math.min(...q.opts.map(o=>q.risk[o])),p=q.risk[t];
   return{ok:p<.04||p<=min+.01,best:p<=min+.01,hit:q.waits.includes(t)};
 }
-if(typeof module!=='undefined')module.exports={NAMES,WHO,suitOf,numOf,rng,shanten,waits,deal,draw,seen,pickDiscard,play,clues,feat,risk,band,lastChange,explain,makeQuestion,grade};
+if(typeof module!=='undefined')module.exports={NAMES,WHO,suitOf,numOf,rng,shanten,waits,deal,draw,seen,pickDiscard,play,clues,feat,risk,band,lastChange,explain,shapeOf,reading,makeQuestion,grade};
 
-const $=s=>document.querySelector(s),KEY='majiang-read';let S={},Q=null,mode='safe',picked=null,up=null; // up：抬起来的是第几张
+const $=s=>document.querySelector(s),KEY='majiang-read';let S={},Q=null,mode='safe',picked=null,up=null,step=0,look=null; // up：抬起来的是第几张；答完后 step：讲到第几步，look：正在讲哪张
 try{S=JSON.parse(localStorage.getItem(KEY))||{}}catch(e){}
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
-const tile=(t,c='',k='')=>`<span class="t ${c}" ${k?`data-k="${k}"`:''} role="img" aria-label="${NAMES[t]}"><i class="t${t}"></i></span>`,pct=p=>p<.005?'0%':p<.1?(p*100).toFixed(1).replace('.0','')+'%':Math.round(p*100)+'%';
+const tile=(t,c='',k='')=>`<span class="t ${c}" data-t="${t}" ${k?`data-k="${k}"`:''} role="img" aria-label="${NAMES[t]}"><i class="t${t}"></i></span>`,pct=p=>p<.005?'0%':p<.1?(p*100).toFixed(1).replace('.0','')+'%':Math.round(p*100)+'%';
 const list=c=>c.flatMap((n,t)=>Array(n).fill(t));
 // 这张是被吃走还是碰走的
 const how=(i,t)=>Q.g.p.some(p=>p.melds.some(m=>m.from===i&&m.got===t&&m.tiles[0]===m.tiles[2]))?'碰':'吃';
@@ -313,13 +358,13 @@ function river(i,last){
   const D=Q.g.p[i].discards,per=Math.max(6,Math.ceil(D.length/2)),rows=Math.ceil(D.length/6);
   const at=k=>{const a=Math.floor(k/6),b=k%6,c=Math.floor(k/per),d=k%per;return[[a+1,b+1],[per-d,c+1],[rows-a,6-b],[d+1,2-c]][i]};
   return `<div class="river r${i} ${i===Q.x?'x':''}" ${i%2?`style="grid-template-rows:repeat(${per},var(--w))"`:''} aria-label="${WHO[i]}打过">${D.map((d,k)=>{const[r,c]=at(k);
-    return `<div style="grid-area:${r}/${c};position:relative;z-index:${r}" class="${d.n===last?'new':''}">${tile(d.t,(d.drawn?'drawn ':'')+(d.taken?'taken':''),d.taken?how(i,d.t):'')}</div>`}).join('')}</div>`;
+    return `<div style="grid-area:${r}/${c};position:relative;z-index:${r}" data-n="${d.n}" class="${d.n===last?'new':''}">${tile(d.t,(d.drawn?'drawn ':'')+(d.taken?'taken':''),d.taken?how(i,d.t):'')}</div>`}).join('')}</div>`;
 }
 // 每家面前：名字、吃碰亮出的、扣着的手牌（答完后他的牌摊开）
 function side(i){
   const p=Q.g.p[i],h=list(p.hand),melds=p.melds.map(m=>`<span>${m.tiles.map(t=>tile(t)).join('')}</span>`).join('');
   if(!i)return `<div class="side r0">${melds}</div>`;
-  const who=`<span class="who"><b>${WHO[i]}</b>花 ${p.flowers.length}</span>`,hand=`<span>${i===Q.x&&picked!==null?h.map(t=>tile(t)).join(''):h.map(()=>'<span class="back"></span>').join('')}</span>`;
+  const who=`<span class="who"><b>${WHO[i]}</b>花 ${p.flowers.length}</span>`,hand=`<span class="hid">${i===Q.x&&picked!==null?h.map(t=>tile(t)).join(''):h.map(()=>'<span class="back"></span>').join('')}</span>`;
   return `<div class="side r${i} ${i===Q.x?'x':''} ${i===Q.x&&picked!==null?'open':''}">${who}${i===3?hand+melds:melds+hand}</div>`;
 }
 function desk(){
@@ -332,35 +377,70 @@ function log(){ // 全桌最近打出的顺序，至少覆盖到他最后一次�
 }
 function draw_(){
   const he=WHO[Q.x],done=picked!==null,want=Q.kind==='want',st=S[Q.kind]||[0,0];
-  $('#ask').textContent=want?`${he}听牌了，这 6 张里他在等哪张？`:`${he}听牌了，你打哪张最不容易点炮？`;
+  $('#ask').className='';$('#ask').textContent=want?`${he}听牌了，这 6 张里他在等哪张？`:`${he}听牌了，你打哪张最不容易点炮？`;
   $('#tip').textContent='亮：手里挑出来打的　灰：摸到就打的　箭头：刚打的';
   const me=Q.g.p[0],opts=want?Q.opts:list(me.hand),got=!want&&Q.got>=0;
   if(got){opts.splice(opts.indexOf(Q.got),1);opts.push(Q.got)} // 刚摸的放最右边
-  const bar=`<h1 class="sm"><span>${want?'选一张':done?'你的手牌':up===null?'点一张手牌':'再点一下打出'}${st[0]?`<small class="tip">　做对 ${st[1]}/${st[0]}</small>`:''}</span>${done?'':'<button id="skip">换一题</button>'}</h1>`;
-  const hand=`<div id="hand" class="${want?'want':''}" style="--n:${Math.max(opts.length,9)}">${opts.map((t,k)=>`<button data-t="${t}" data-k="${k}" ${done?'disabled':''} class="${got&&k===opts.length-1?'got ':''}${done?k===up||want&&t===picked?'pick':'':k===up?'up':''}">${tile(t,done&&Q.waits.includes(t)?'wait':'')}<small class="${done?'b'+band(Q.risk[t]):''}">${done?pct(Q.risk[t]):''}</small></button>`).join('')}</div>`;
-  $('#table').innerHTML=desk()+(want?`<div class="mine" aria-label="我手里">${list(me.hand).map(t=>tile(t)).join('')}</div>`+bar+hand:hand+bar)
-    +`<div class="tip" style="margin:8px 0 4px">最近打出的顺序（右边最新）</div><div class="log">${log()}</div>`;
-  const l=$('.log');l.scrollLeft=l.scrollWidth;$('#ans').hidden=!done;$('#next').hidden=!done;if(done)answer();
+  const bar=done?'':`<h1 class="sm"><span>${want?'选一张':up===null?'点一张手牌':'再点一下打出'}${st[0]?`<small class="tip">　做对 ${st[1]}/${st[0]}</small>`:''}</span><button id="skip">换一题</button></h1>`;
+  const hand=`<div id="hand" class="${want?'want':''}${done?' done':''}" style="--n:${Math.max(opts.length,9)}">${opts.map((t,k)=>`<button data-t="${t}" data-k="${k}" class="${got&&k===opts.length-1?'got ':''}${done?'':k===up?'up':''}">${tile(t,done&&Q.waits.includes(t)?'wait':'')}<small class="${done?'b'+band(Q.risk[t]):''}">${done?pct(Q.risk[t]):''}</small></button>`).join('')}</div>`;
+  $('#table').innerHTML=desk()+(want&&!done?`<div class="mine" aria-label="我手里">${list(me.hand).map(t=>tile(t)).join('')}</div>`+bar+hand:hand+bar)
+    +(done?'':`<div class="tip" style="margin:8px 0 4px">最近打出的顺序（右边最新）</div><div class="log">${log()}</div>`);
+  const l=$('.log');if(l)l.scrollLeft=l.scrollWidth;$('#ans').hidden=$('#bar').hidden=!done;if(done)answer();
+}
+const STEPS=['这张牌','放心打','要小心','他的牌'],ON=['接着看：哪些能放心打','接着看：哪些要小心','揭底：他在等什么','下一题'];
+const nm=a=>a.map(t=>NAMES[t]).join('、'),set=(a,p)=>`<div class="set">${a.map(t=>p?`<i>${tile(t)}<small class="b${band(Q.risk[t])}">${pct(Q.risk[t])}</small></i>`:tile(t)).join('')}</div>`;
+// 点亮桌上的证据：on 绿框，gold 金框；都没有就不压暗
+function light(on,key){
+  const root=$('#table');let n=0;root.querySelectorAll('.desk .t,#hand:not(.want) .t').forEach(e=>{const d=e.parentElement.dataset.n,a={t:+e.dataset.t,n:d===undefined?-1:+d,e},k=key(a),o=k||on(a);e.classList.toggle('on',!!o);e.classList.toggle('gold',!!k);if(o)n++});
+  $('.desk').classList.toggle('lit',n>0);const m=$('#hand');m.classList.toggle('lit',n>0&&!!m.querySelector('.on'));
+}
+function card(){
+  const R=Q.read,he=WHO[Q.x],want=Q.kind==='want',hasN=a=>a.n>=0,p=Q.g.p[Q.x],w=Q.waits;let h='';
+  const row=(t,tag)=>`<button class="why" data-t="${t}">${tile(t)}<div><b>${NAMES[t]}${tag} ${pct(Q.risk[t])}</b><ul>${explain(Q.g,Q.x,t,Q.v).out.map(x=>`<li>${x}</li>`).join('')}</ul></div></button>`;
+  if(step===0){
+    const best=want?Q.opts.find(t=>w.includes(t)):Q.opts.reduce((a,b)=>Q.risk[b]<Q.risk[a]?b:a),e=explain(Q.g,Q.x,look,Q.v);
+    h=row(look,look===picked?'（你选的）':'')+(look===picked&&(want?best!==picked:Q.risk[picked]>Q.risk[best]+.01)?row(best,want?'（他在等）':'（最稳）'):'')+`<p class="sub">百分数是点炮的机会。点${want?'上面 6 张':'任意一张手牌'}，看它为什么稳、为什么险。</p>`;
+    light(a=>e.ns.includes(a.n)||e.ts.includes(a.t),()=>false);
+  }else if(step===1){
+    const line=(b,a)=>a.length?`<div class="suit"><b>${b}</b>${set(a)}</div>`:'';
+    h=`<p>${R.last?`${he}最后一次换牌，是从手里打出 <b>${NAMES[R.last.t]}</b>（金框）。`:`${he}还没从手里换过牌。`}${R.pass.length?'从那以后别人打过、他没胡的，都能放心：':'后面还没有别人打过牌，这条线索这次用不上。'}</p>`
+      +line('他没胡',R.pass)+line('他打过',R.own)+`<p class="sub">他自己打过的，也很少会回头要。上面标绿的大多靠这条。</p>`;
+    light(a=>hasN(a)&&(R.after.includes(a.n)||p.discards.some(d=>d.n===a.n)),a=>hasN(a)&&a.n===R.since);
+  }else if(step===2){
+    const s=R.suits[0],un='万筒条'[s.s];
+    h=`<p>${R.clear?`先看花色：<b>${un}最可疑</b>，${s.cnt?`他只打过 ${s.cnt} 张`:'他一张都没打过'}${R.last&&suitOf(R.last.t)===s.s?'，最后换的也是这门':''}。`:'先看花色：这次几门差不多，分不出来。'}</p>`
+      +R.suits.map(o=>`<div class="suit"><b>${'万筒条'[o.s]}</b>${set(o.top,1)}<span class="sub">他打过 ${o.cnt} 张</span></div>`).join('');
+    light(a=>hasN(a)&&p.discards.some(d=>d.n===a.n),()=>false);
+  }else{
+    const r=R.rank,m=R.main;
+    h=set(list(p.hand))+`<p>${R.shapes.map(o=>`<b>${o.kind==='单吊'?'单吊':o.kind==='对碰'?`${[...new Set(o.tiles)].map(t=>'一对 '+NAMES[t]).join('、')}，对碰`:`${nm(o.tiles)}，${o.kind}`}等 ${nm(o.wait)}</b>`).join('<br>')}</p>`
+      +(r?`<p>${NAMES[m]}在桌面上排<b>第 ${r} 可疑</b>。${r<=3?'这题能读出来：':r<=8?'能起疑心，但没法确定：':'桌面上几乎看不出来，点了算运气不好，不怪你判断。'}</p>${r<=8?row(m,''):''}`:'<p>他等的牌已经全见光了，胡不了。</p>');
+    const need=R.shapes.flatMap(o=>o.tiles);light(a=>a.e.closest('.side.x>span'),a=>{const i=a.e.closest('.side.x>.hid')?need.indexOf(a.t):-1;if(i>=0)need.splice(i,1);return i>=0}); // 金框：他靠哪几张在等
+  }
+  $('#card').innerHTML=`<div id="steps" role="tablist">${STEPS.map((x,i)=>`<button role="tab" data-s="${i}" aria-selected="${i===step}">${x}</button>`).join('')}</div>`+h;
+  $('#go').textContent=ON[step];$('#next').hidden=step===3;
+  document.querySelectorAll('#hand button,#map button').forEach(b=>b.classList.toggle('pick',step===0&&+b.dataset.t===look));
 }
 function answer(){
-  const he=WHO[Q.x],r=grade(Q,picked),w=Q.waits,nm=a=>a.map(t=>NAMES[t]).join('、'),p=Q.risk[picked],want=Q.kind==='want';
-  const best=Q.opts.reduce((a,b)=>Q.risk[b]<Q.risk[a]?b:a),worst=Q.opts.reduce((a,b)=>Q.risk[b]>Q.risk[a]?b:a);
-  const head=want?(r.ok?'猜对了':'不是这张'):r.best?(r.hit?'选得没错，只是碰巧点了':'选得很稳'):r.ok?(r.hit?'选得可以，只是碰巧点了':'可以，还有更稳的'):r.hit?'点炮了':'有点险，这次没点';
-  const show=[...new Set(want?[picked,...Q.opts.filter(t=>w.includes(t))]:[picked,best,worst])];
-  $('#ans').innerHTML=`<h2 class="${r.ok?'ok':'no'}">${head}</h2><p>${he}在等 <b>${nm(w)}</b>，他手里是：</p><div class="row" style="margin-top:6px">${list(Q.g.p[Q.x].hand).map(t=>tile(t)).join('')}</div><div class="why">${show.map(t=>`${tile(t)}<div><b>${NAMES[t]}${t===picked?'（你选的）':!want&&t===best?'（最稳）':!want&&t===worst?'（最险）':''} ${pct(Q.risk[t])}</b>${explain(Q.g,Q.x,t,Q.v).join('；')}</div>`).join('')}</div>`
-    +`<p style="margin-top:16px"><b>光看桌面，${he}要什么、不要什么</b></p><div id="map">${Q.risk.map((p,t)=>{const gone=Q.v[t]>=4&&!w.includes(t);return `<i class="${gone?'gone':''}">${tile(t,w.includes(t)?'wait':'')}<small class="${gone?'':'b'+band(p)}">${gone?'见光':pct(p)}</small></i>`}).join('')}</div>`
-    +`<div class="key"><span><u class="b2"></u>可能要</span><span><u class="b1"></u>说不准</span><span><u class="b0"></u>多半不要</span><span>百分数是放炮机会</span></div>`;
+  const he=WHO[Q.x],r=grade(Q,picked),w=Q.waits,want=Q.kind==='want';Q.read=Q.read||reading(Q);
+  $('#ask').textContent=want?(r.ok?'猜对了':'不是这张'):r.best?(r.hit?'选得没错，只是碰巧点了':'选得很稳'):r.ok?(r.hit?'选得可以，只是碰巧点了':'可以，还有更稳的'):r.hit?'点炮了':'有点险，这次没点';
+  $('#ask').className=r.ok?'ok':'no';$('#ask').innerHTML+=`<small>${he}在等 ${nm(w)}</small>`;$('#tip').textContent='';
+  $('#ans').innerHTML=`<div id="card"></div><p style="margin:16px 2px 0"><b>光看桌面，${he}要什么、不要什么</b></p><div id="map">${Q.risk.map((p,t)=>{const gone=Q.v[t]>=4&&!w.includes(t);return `<button data-t="${t}" class="${gone?'gone':''}">${tile(t,w.includes(t)?'wait':'')}<small class="${gone?'':'b'+band(p)}">${gone?'见光':pct(p)}</small></button>`}).join('')}</div>`
+    +`<div class="key"><span><u class="b2"></u>可能要</span><span><u class="b1"></u>说不准</span><span><u class="b0"></u>多半不要</span><span>点一张看原因</span></div>`;
+  card();
 }
-function next(){picked=up=null;Q=makeQuestion(mode,Math.random);draw_();scrollTo(0,0)}
+function next(){picked=up=look=null;step=0;Q=makeQuestion(mode,Math.random);draw_();scrollTo(0,0)}
 function go(m){
   mode=m;document.querySelectorAll('nav button').forEach(b=>b.setAttribute('aria-selected',b.dataset.m===m));
   $('#quiz').hidden=m==='tips';$('#tips').hidden=m!=='tips';if(m!=='tips'){S.mode=m;save();next()}else scrollTo(0,0);
 }
 document.querySelector('nav').onclick=e=>{const b=e.target.closest('button');if(b)go(b.dataset.m)};
-$('#table').onclick=e=>{if(e.target.id==='skip')return next();const b=e.target.closest('#hand button');if(!b||picked!==null)return;
+const top_=()=>$('#ask').scrollIntoView({behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth',block:'start'}) /* 标签栏让出去，给讲解腾地方 */,show=(i,t)=>{step=i;if(t!==undefined)look=t;card();top_()};
+$('#table').onclick=e=>{if(e.target.id==='skip')return next();const b=e.target.closest('#hand button');if(!b)return;if(picked!==null)return show(0,+b.dataset.t); // 答完后点哪张讲哪张
   if(mode==='safe'&&up!==+b.dataset.k){up=+b.dataset.k;const y=$('.log').scrollLeft;draw_();$('.log').scrollLeft=y;return} // 和打牌软件一样：点一下抬起，再点一下打出
-  picked=+b.dataset.t;
-  const s=S[mode]||(S[mode]=[0,0]);s[0]++;if(grade(Q,picked).ok)s[1]++;save();draw_();$('#ans').scrollIntoView({behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth',block:'start'})};
+  picked=look=+b.dataset.t;step=0;const s=S[mode]||(S[mode]=[0,0]);s[0]++;if(grade(Q,picked).ok)s[1]++;save();draw_();top_()};
+$('#ans').onclick=e=>{const b=e.target.closest('button');if(b)b.dataset.s?show(+b.dataset.s):show(0,+b.dataset.t)};
+$('#go').onclick=()=>step<3?show(step+1):next();
 $('#next').onclick=next;go(S.mode==='want'?'want':'safe');
 if('serviceWorker'in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});
 </script></body></html>
